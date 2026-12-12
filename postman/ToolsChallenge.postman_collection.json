@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "ToolsChallenge - API de Pagamentos",
+    "description": "Operações de pagamento, estorno e consulta. Ajuste as variáveis baseUrl e transacaoId conforme necessário.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "transacaoId",
+      "value": "100023568900001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Pagamento",
+      "item": [
+        {
+          "name": "Realizar pagamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pagamentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pagamentos"
+              ]
+            },
+            "description": "Cria uma transação. Retorna 201 com status AUTORIZADO, nsu e codigoAutorizacao. Retorna 409 se o id já existir.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transacao\": {\n    \"cartao\": \"4444********1234\",\n    \"id\": \"{{transacaoId}}\",\n    \"descricao\": {\n      \"valor\": \"500.50\",\n      \"dataHora\": \"01/05/2021 18:30:00\",\n      \"estabelecimento\": \"PetShop Mundo cão\"\n    },\n    \"formaPagamento\": {\n      \"tipo\": \"AVISTA\",\n      \"parcelas\": \"1\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estorno",
+      "item": [
+        {
+          "name": "Estornar pagamento",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pagamentos/{{transacaoId}}/estorno",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pagamentos",
+                "{{transacaoId}}",
+                "estorno"
+              ]
+            },
+            "description": "Estorna a transação pelo id. Retorna 200 com status CANCELADO, 404 se não existir e 422 se não estiver AUTORIZADO."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consulta",
+      "item": [
+        {
+          "name": "Consultar todos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pagamentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pagamentos"
+              ]
+            },
+            "description": "Lista todas as transações."
+          }
+        },
+        {
+          "name": "Consultar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pagamentos/{{transacaoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pagamentos",
+                "{{transacaoId}}"
+              ]
+            },
+            "description": "Retorna a transação pelo id ou 404 se não existir."
+          }
+        }
+      ]
+    }
+  ]
+}

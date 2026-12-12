@@ -25,6 +25,10 @@ A API sobe em `http://localhost:8080`.
 ./mvnw test
 ```
 
+## Collection Postman / Insomnia
+
+O arquivo [`postman/ToolsChallenge.postman_collection.json`](postman/ToolsChallenge.postman_collection.json) traz todas as requisições prontas. Basta importá-lo no Postman ou no Insomnia. As variáveis `baseUrl` e `transacaoId` ficam na própria collection.
+
 ## Endpoints
 
 | Operação          | Método | URL                          | Sucesso         |
